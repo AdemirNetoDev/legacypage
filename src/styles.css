@@ -1,0 +1,236 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Legacy Club — luxury watches design system.
+ * Black + gold premium aesthetic. All colors in oklch.
+ * Display: Playfair Display. Body: Inter.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-onyx: var(--onyx);
+  --color-graphite: var(--graphite);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-display: "Playfair Display", "Cinzel", Georgia, serif;
+  --font-sans: "Inter", "Poppins", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette */
+  --onyx: oklch(0.08 0 0);            /* #0A0A0A deep black */
+  --graphite: oklch(0.18 0 0);        /* #171717 graphite */
+  --gold: oklch(0.78 0.13 85);        /* #D4AF37 metallic gold */
+  --gold-soft: oklch(0.86 0.09 88);
+
+  --background: var(--onyx);
+  --foreground: oklch(0.98 0 0);
+
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+
+  --primary: var(--gold);
+  --primary-foreground: var(--onyx);
+
+  --secondary: var(--graphite);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0 0);   /* #A1A1AA premium gray */
+
+  --accent: var(--gold);
+  --accent-foreground: var(--onyx);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.25 0.01 85 / 50%);
+  --input: oklch(0.22 0 0);
+  --ring: var(--gold);
+
+  --sidebar: var(--graphite);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--onyx);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-ring: var(--gold);
+
+  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 50%, var(--gold) 100%);
+  --gradient-dark: linear-gradient(180deg, var(--onyx) 0%, var(--graphite) 100%);
+  --shadow-gold: 0 8px 40px -8px oklch(0.78 0.13 85 / 35%);
+  --shadow-card: 0 20px 60px -20px oklch(0 0 0 / 80%);
+}
+
+.dark {
+  --background: var(--onyx);
+  --foreground: oklch(0.98 0 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.78 0.13 85 / 8%), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 110%, oklch(0.78 0.13 85 / 5%), transparent 60%);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--onyx);
+  }
+}
+
+@utility text-gold {
+  color: var(--gold);
+}
+
+@utility bg-gold {
+  background-color: var(--gold);
+}
+
+@utility border-gold {
+  border-color: var(--gold);
+}
+
+@utility gold-gradient-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+}
+
+@utility luxury-card {
+  background: linear-gradient(180deg, oklch(0.13 0 0), oklch(0.09 0 0));
+  border: 1px solid oklch(0.25 0.01 85 / 30%);
+  transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility luxury-card-hover {
+  &:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-6px);
+  }
+}
+
+@utility btn-gold {
+  background: var(--gradient-gold);
+  color: var(--onyx);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  transition: all 300ms ease;
+  &:hover {
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-outline-gold {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  transition: all 300ms ease;
+  &:hover {
+    background: var(--gold);
+    color: var(--onyx);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility animate-fade-in-slow {
+  animation: fade-in 1.4s ease-out both;
+}
+@utility animate-slow-zoom {
+  animation: slow-zoom 18s ease-out infinite alternate;
+}

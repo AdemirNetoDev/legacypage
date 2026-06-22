@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Nitro's "netlify" preset emits a Netlify Function that handles SSR
+# and all TanStack server functions. Static assets are served from dist/client.
+[functions]
+  node_bundler = "esbuild"
